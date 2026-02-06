@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heladería - El Cono Feliz</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .ice-cream-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .topping-options { margin-top: 15px; }
+        .order-summary { background: #eee; padding: 15px; margin-top: 20px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Heladería "El Cono Feliz"</h1> <!-- BUG: Typo possible if requested, but sticking to clean header for now -->
+        <nav>
+            <a href="/">Volver al Menú</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2>Haz tu pedido</h2>
+        <form id="orderForm">
+            <div class="form-group">
+                <label for="customerName">Nombre del Cliente:</label>
+                <input type="text" id="customerName" placeholder="Tu nombre aquí">
+                <!-- BUG: No 'name' attribute, validation missing later -->
+            </div>
+
+            <div class="form-group">
+                <h3>Sabores ($2.00 c/u)</h3>
+                <div class="ice-cream-options">
+                    <label><input type="checkbox" name="flavor" value="vainilla" data-price="2.00"> Vainilla</label>
+                    <label><input type="checkbox" name="flavor" value="chocolate" data-price="2.00"> Chocolate</label>
+                    <label><input type="checkbox" name="flavor" value="fresa" data-price="2.00"> Freza</label> <!-- BUG: Typo "Freza" instead of "Fresa" -->
+                    <label><input type="checkbox" name="flavor" value="limon" data-price="2.00"> Limón</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <h3>Toppings ($0.50 c/u)</h3>
+                <div class="topping-options">
+                    <label><input type="checkbox" name="topping" value="mani" data-price="0.50"> Maní</label>
+                    <label><input type="checkbox" name="topping" value="coco" data-price="0.50"> Coco Rallado</label>
+                    <label><input type="checkbox" name="topping" value="chispas" data-price="0.50"> Chispas de Chocolate</label>
+                </div>
+            </div>
+             
+            <!-- BUG: Input accepts text instead of just numbers -->
+            <!-- BUG: Negative quantity allowed -->
+            <div class="form-group">
+                <label for="quantity">Cantidat:</label> <!-- BUG: Typo "Cantidat" -->
+                <input type="text" id="quantity" value="1"> 
+            </div>
+
+            <button type="button" id="btn-add" class="btn">Agregar al Carrito</button>
+            <button type="button" id="btn-reset" class="btn" style="background-color: #6c757d;">Limpiar</button>
+        </form>
+
+        <div class="order-summary">
+            <h3>Resumen del Pedido</h3>
+            <ul id="cart-items">
+                <!-- Items go here -->
+            </ul>
+            <p><strong>Total: $<span id="total-price">0.00</span></strong></p>
+            <button id="btn-confirm" class="btn" style="background-color: #28a745;">Confirmar Compra</button>
+            <div id="message-area" style="margin-top: 10px;"></div>
+        </div>
+    </div>
+
+    <script src="/js/heladeria.js"></script>
+</body>
+</html>
